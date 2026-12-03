@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
+import { LoginDto } from './dto/login.dto.js';
 
 import { UsersService } from '../users/users.service.js';
 import { RegisterDto } from './dto/register.dto.js';
@@ -47,21 +48,19 @@ export class AuthService {
     };
   }
 
-  
-  async login(email: string, password: string) {
-    const user = await this.usersService.findByEmail(email);
+    async login(loginDto: LoginDto) {
+    const user = await this.usersService.findByEmail(loginDto.email);
 
-    if (!user || !(await bcrypt.compare(password, user.password))) {
-      throw new UnauthorizedException('Invalid credentials');
+    if (!user || !(await bcrypt.compare(loginDto.password, user.password))) {
+        throw new UnauthorizedException('Invalid credentials');
     }
 
     const payload = {
-      sub: user.id,
-      role: user.role,
+        sub: user.id
     };
 
     return {
-      access_token: await this.jwtService.signAsync(payload),
+        access_token: await this.jwtService.signAsync(payload),
     };
-  }
+    }
 }
