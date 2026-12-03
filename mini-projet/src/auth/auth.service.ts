@@ -48,7 +48,7 @@ export class AuthService {
     };
   }
 
-    async login(loginDto: LoginDto) {
+async login(loginDto: LoginDto) {
     const user = await this.usersService.findByEmail(loginDto.email);
 
     if (!user || !(await bcrypt.compare(loginDto.password, user.password))) {
