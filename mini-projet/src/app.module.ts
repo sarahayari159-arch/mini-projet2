@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { PartsModule } from './parts/parts.module.js';
+import { DevicesModule } from './devices/devices.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { PartsModule } from './parts/parts.module.js';
     }),
 
     PartsModule,
+    DevicesModule
   ],
 })
 export class AppModule {}
