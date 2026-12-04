@@ -5,6 +5,8 @@ import { RolesGuard } from '../common/guards/roles.guard.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
 import { RolesEnum } from '../common/enums/role.enum.js';
 import type { Request } from 'express';
+import { Body, Post } from '@nestjs/common';
+import { CreateUserDto } from './dto/create-user.dto.js';
 
 interface RequestWithUser extends Request {
   user: {
@@ -22,5 +24,11 @@ export class UsersController {
   @Roles(RolesEnum.ADMIN)
   getProfile(@Req() req: RequestWithUser) {
     return this.usersService.findById(req.user.id);
+  }
+
+  @Post()
+  @Roles(RolesEnum.ADMIN)
+  createUser(@Body() createUserDto: CreateUserDto) {
+    return this.usersService.createByAdmin(createUserDto);
   }
 }

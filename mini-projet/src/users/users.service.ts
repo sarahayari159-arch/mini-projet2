@@ -1,6 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { ConflictException } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
+import { CreateUserDto } from './dto/create-user.dto.js';
 
 import { User } from './entities/user.entity.js';
 
@@ -35,4 +38,20 @@ export class UsersService {
   async findAll(): Promise<User[]> {
     return this.userRepository.find();
   }
+  
+  
+  async createByAdmin(userData: CreateUserDto): Promise<User> {
+  const existingUser = await this.findByEmail(userData.email);
+
+  if (existingUser) {
+    throw new ConflictException('Email already exists');
+  }
+
+  const hashedPassword = await bcrypt.hash(userData.password, 10);
+
+  return this.create({
+    ...userData,
+    password: hashedPassword,
+  });
+}
 }
