@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { ConflictException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { CreateUserDto } from './dto/create-user.dto.js';
+import { RolesEnum } from '../common/enums/role.enum.js';
 
 import { User } from './entities/user.entity.js';
 
@@ -39,7 +40,7 @@ export class UsersService {
     return this.userRepository.find();
   }
   
-  
+
   async createByAdmin(userData: CreateUserDto): Promise<User> {
   const existingUser = await this.findByEmail(userData.email);
 
@@ -53,5 +54,16 @@ export class UsersService {
     ...userData,
     password: hashedPassword,
   });
+}
+  async updateRole(id: number, role: RolesEnum): Promise<User> {
+  const user = await this.findById(id);
+
+  if (!user) {
+    throw new NotFoundException('User not found');
+  }
+
+  user.role = role;
+
+  return this.userRepository.save(user);
 }
 }
