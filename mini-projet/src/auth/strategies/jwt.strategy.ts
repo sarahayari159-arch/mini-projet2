@@ -2,6 +2,8 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { UsersService } from '../../users/users.service.js';
+import { RolesEnum } from '../../common/enums/role.enum.js';
+
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -13,16 +15,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: { sub: number }) {
-    const user = await this.usersService.findById(payload.sub);
-
-    if (!user) {
-      throw new UnauthorizedException();
-    }
-
-    return {
-      id: user.id,
-      role: user.role,
-    };
-  }
+ async validate(payload: { sub: number; role: RolesEnum }) {
+  return {
+    id: payload.sub,
+    role: payload.role,
+  };
+}
 }

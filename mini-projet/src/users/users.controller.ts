@@ -32,6 +32,7 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get('profile')
+  @Roles(RolesEnum.ADMIN)
   getProfile(@Req() req: RequestWithUser) {
     return this.usersService.findById(req.user.id);
   }

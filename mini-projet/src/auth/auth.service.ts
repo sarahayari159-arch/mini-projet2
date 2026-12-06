@@ -56,7 +56,8 @@ async login(loginDto: LoginDto) {
     }
 
     const payload = {
-        sub: user.id
+        sub: user.id,
+        role: user.role
     };
 
     return {
