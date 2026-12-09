@@ -1,4 +1,3 @@
-
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -11,7 +10,7 @@ import {
 import { DeviceStatus } from '../enums/device-status.enum.js';
 import { DeviceGrade } from '../enums/device-grade.enum.js';
 // import { Intervention } from '../../interventions/entities/intervention.entity';
-
+// create entity mta3 device li houni ya3mel mapping mta3 table mta3 devices fi database
 @Entity('devices')
 export class Device {
   @PrimaryGeneratedColumn()

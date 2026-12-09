@@ -5,7 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-
+// create entity mta3 spare_part li houni ya3mel mapping mta3 table mta3 spare_parts fi database
 @Entity('spare_parts')
 export class SparePart {
   @PrimaryGeneratedColumn()
