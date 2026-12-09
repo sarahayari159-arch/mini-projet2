@@ -1,132 +1,258 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
-
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+# Computer Repair Management API
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+A REST API developed with **NestJS** for managing an electronic device repair and reconditioning company.
 
-## Project setup
+The application allows administrators to manage users, devices, and spare-part inventory, while technicians can record repair interventions and update device progress.
 
-```bash
-$ npm install
+## Features
+
+- JWT authentication (registration and login).
+- Role-based access control (`ADMIN` and `TECH`).
+- Password hashing using bcrypt.
+- User management by administrators.
+- Device registration and tracking.
+- Spare-part inventory management.
+- Intervention recording and spare-part consumption.
+- Request validation using DTOs.
+
+## Technology Stack
+
+- **NestJS 12** – Backend framework.
+- **TypeScript** – Programming language.
+- **TypeORM** – ORM for database operations.
+- **MySQL** – Relational database.
+- **JWT / Passport** – Authentication.
+- **bcrypt** – Password hashing.
+- **Vitest** – Testing framework.
+
+## Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- MySQL
+
+The application uses port `3000` by default, unless overridden by the `PORT` environment variable.
+
+## Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+PORT=3000
+JWT_SECRET=replace-with-a-secure-random-secret
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-this-password
 ```
 
-## Compile and run the project
+| Variable | Description |
+|---|---|
+| `PORT` | Port used by the application. |
+| `JWT_SECRET` | Secret used to sign and verify JWTs. |
+| `ADMIN_EMAIL` | Email address of the administrator created by the seed script. |
+| `ADMIN_PASSWORD` | Password of the administrator created by the seed script. |
 
-```bash
-# development
-$ npm run start
+**Security:** Never commit your `.env` file or publish real credentials. Use a strong, private JWT secret and a secure administrator password.
 
-# watch mode
-$ npm run start:dev
+## MySQL Setup
 
-# production mode
-$ npm run start:prod
+1. Start your MySQL server.
+2. Create the project database:
+
+```sql
+CREATE DATABASE reparation_db;
 ```
 
-## Run tests
+3. The database connection is configured in `app.module.ts`.
+
+Current development settings:
+
+| Setting | Value |
+|---|---|
+| Host | `localhost` |
+| Port | `3306` |
+| Username | `root` |
+| Password | Empty |
+| Database | `reparation_db` |
+
+Update these settings if your local MySQL configuration is different.
+
+## Installation and Startup
+
+Install the project dependencies:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Start the application in development mode:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+Other standard NestJS startup commands:
 
 ```bash
-$ npx @nestjs/observe link
+npm run start
+npm run start:prod
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+The application runs on `http://localhost:3000` by default.
 
-Or do it by hand:
+## Admin Seeding
+
+The project includes a seed script (`src/scripts/seed-admin.ts`) to create the initial administrator account.
+
+Before running it, configure `ADMIN_EMAIL` and `ADMIN_PASSWORD` in your `.env` file.
+
+Run:
 
 ```bash
-$ npm install @nestjs/observe
+npm run seed:admin
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+The script creates an administrator account using the provided credentials. The password is hashed before being stored in the database.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+If an account with the configured email already exists, the script does not create a duplicate account.
 
-## Resources
+## API Endpoints
 
-Check out a few resources that may come in handy when working with NestJS:
+### Authentication
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+| Method | Route | Access |
+|---|---|---|
+| POST | `/auth/register` | Public |
+| POST | `/auth/login` | Public |
 
-## Support
+### Users
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| Method | Route | Access |
+|---|---|---|
+| GET | `/users/profile` | Admin |
+| GET | `/users` | Admin |
+| POST | `/users` | Admin |
+| PATCH | `/users/:id/role` | Admin |
 
-## Stay in touch
+### Devices
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+| Method | Route | Access |
+|---|---|---|
+| GET | `/devices` | Authenticated |
+| POST | `/devices` | Authenticated |
+| DELETE | `/devices/:id` | Admin |
 
-## License
+### Spare Parts
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| Method | Route | Access |
+|---|---|---|
+| GET | `/parts` | Authenticated |
+| GET | `/parts/:id` | Authenticated |
+| POST | `/parts` | Admin |
+| PATCH | `/parts/:id` | Admin |
+| DELETE | `/parts/:id` | Admin |
+
+### Interventions
+
+| Method | Route | Access |
+|---|---|---|
+| POST | `/interventions` | Technician |
+
+### Authentication Header
+
+Protected routes require a valid JWT access token in the request header:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+Obtain the token through `/auth/login`.
+
+## Roles and Data Rules
+
+### User Roles
+
+- `ADMIN`: Manages users, devices, and spare parts.
+- `TECH`: Performs repair interventions and accesses authorized resources.
+
+### Device Grades
+
+- `A`
+- `B`
+- `C`
+- `NONE` (default value)
+
+### Device Statuses
+
+- `PENDING`
+- `REPAIRING`
+- `READY`
+
+### Validation Rules
+
+- Passwords must contain at least 6 characters.
+- Intervention creation requires:
+  - `description`
+  - `deviceId`
+  - At least one `sparePartIds` entry.
+- Spare-part IDs provided for an intervention must be unique.
+
+## Testing
+
+The project uses Vitest for unit testing and includes end-to-end tests.
+
+Run the following commands:
+
+```bash
+npm run test
+npm run test:e2e
+npm run test:cov
+npm run lint
+npm run build
+```
+
+Test locations:
+
+- Unit tests: `src/` (test files alongside the relevant modules).
+- End-to-end tests: `test/`.
+
+**Test status:** Run the commands above to verify the current test and build status before documenting them as passing.
+
+## Project Structure
+
+```text
+src/
+├── auth/
+├── common/
+├── devices/
+├── interventions/
+├── parts/
+├── scripts/
+└── users/
+
+test/
+```
+
+Each module groups the files responsible for a specific application feature.
+
+## Database Synchronization
+
+The project currently uses TypeORM with:
+
+```ts
+synchronize: true
+```
+
+This automatically synchronizes database tables with the application's entities.
+
+It is convenient during development, but **should not be used in production** because automatic schema changes can cause data loss.
+
+For production environments, use TypeORM migrations to manage database schema changes safely.
+
+## Team Members
+Ameni Abidi
+Mariem Abbessi
+Sarah Ayari
