@@ -31,24 +31,28 @@ interface RequestWithUser extends Request {
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  // admin only endpoint // ychouf biha lprofil mte3ou
   @Get('profile')
   @Roles(RolesEnum.ADMIN)
   getProfile(@Req() req: RequestWithUser) {
     return this.usersService.findById(req.user.id);
   }
 
+  // admin only endpoint // t affichi lusers lkol 
   @Get()
   @Roles(RolesEnum.ADMIN)
   getAllUsers() {
     return this.usersService.findAll();
   }
 
+  // admin only endpoint // l admin ycreati user
   @Post()
   @Roles(RolesEnum.ADMIN)
   createUser(@Body() createUserDto: CreateUserDto) {
     return this.usersService.createByAdmin(createUserDto);
   }
 
+  // admin only endpoint // l admin ybadl role mta3 user
   @Patch(':id/role')
   @Roles(RolesEnum.ADMIN)
   updateRole(

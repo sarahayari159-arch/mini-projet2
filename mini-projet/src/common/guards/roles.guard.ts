@@ -7,6 +7,7 @@ import { ROLES_KEY } from '../decorators/roles.decorator.js';
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
 
+  //canactivate hia methode men nestjs ta7mi endpoints 7asb role mta3 luser 
   canActivate(context: ExecutionContext): boolean {
     const requiredRoles = this.reflector.getAllAndOverride<RolesEnum[]>(
       ROLES_KEY,

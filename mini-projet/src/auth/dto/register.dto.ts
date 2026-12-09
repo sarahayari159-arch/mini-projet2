@@ -1,3 +1,5 @@
+// les conditions de validation mta3 request POST register 
+
 import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
 
 export class RegisterDto {
@@ -9,6 +11,7 @@ export class RegisterDto {
   email: string;
 
   @IsString()
+  @IsNotEmpty()
   @MinLength(6)
   password: string;
 }
