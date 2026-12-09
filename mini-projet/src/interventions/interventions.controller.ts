@@ -12,6 +12,7 @@ import { RolesGuard } from '../common/guards/roles.guard.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
 import { RolesEnum } from '../common/enums/role.enum.js';
 import { CreateInterventionDto } from './dto/create-intervention.dto.js';
+import { InterventionsService } from './interventions.service.js';
 
 import type { Request } from 'express';
 
@@ -25,6 +26,9 @@ interface RequestWithUser extends Request {
 @Controller('interventions')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class InterventionsController {
+  constructor(
+    private readonly interventionsService: InterventionsService,
+  ) {}
 
   @Post()
   @Roles(RolesEnum.TECH)
@@ -32,11 +36,9 @@ export class InterventionsController {
     @Body() createInterventionDto: CreateInterventionDto,
     @Req() req: RequestWithUser,
   ) {
-    // Le service sera connecté à cette méthode dans le Commit 4.
-    return {
-      message: 'Intervention controller configured',
-      technicianId: req.user.id,
-      data: createInterventionDto,
-    };
+    return this.interventionsService.create(
+      createInterventionDto,
+      req.user.id,
+    );
   }
 }
