@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { PartsModule } from './parts/parts.module.js';
 import { DevicesModule } from './devices/devices.module.js';
+import { InterventionsModule } from './interventions/interventions.module.js';
 
 // nassembliw les modules mta3 l app lkol (AuthModule, UsersModule, PartsModule, DevicesModule) 
 // + TypeOrmModule li bch yconnecti l db
@@ -35,6 +36,7 @@ import { DevicesModule } from './devices/devices.module.js';
     UsersModule,
     PartsModule,
     DevicesModule,
+    InterventionsModule,
   ],
 })
 export class AppModule {}

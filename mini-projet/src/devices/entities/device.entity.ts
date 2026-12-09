@@ -9,7 +9,7 @@ import {
 
 import { DeviceStatus } from '../enums/device-status.enum.js';
 import { DeviceGrade } from '../enums/device-grade.enum.js';
-// import { Intervention } from '../../interventions/entities/intervention.entity';
+import { Intervention } from '../../interventions/entities/intervention.entity.js';
 // create entity mta3 device li houni ya3mel mapping mta3 table mta3 devices fi database
 @Entity('devices')
 export class Device {
@@ -39,11 +39,11 @@ export class Device {
   })
   grade: DeviceGrade;
 
-//   @OneToMany(
-//     () => Intervention,
-//     (intervention) => intervention.device,
-//   )
-//   interventions: Intervention[];
+@OneToMany(
+    () => Intervention,
+    (intervention) => intervention.device,
+)
+interventions: Intervention[];
 
   @CreateDateColumn()
   createdAt: Date;
