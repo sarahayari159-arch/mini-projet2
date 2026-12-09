@@ -1,4 +1,3 @@
-
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -9,6 +8,8 @@ import {
   JoinColumn,
   JoinTable,
 } from 'typeorm';
+
+import type { Relation } from 'typeorm';
 
 import { Device } from '../../devices/entities/device.entity.js';
 import { User } from '../../users/entities/user.entity.js';
@@ -26,20 +27,15 @@ export class Intervention {
   @CreateDateColumn()
   date: Date;
 
-  // Une intervention concerne un seul Device
   @ManyToOne(() => Device)
   @JoinColumn({ name: 'deviceId' })
-  device: Device;
+  device: Relation<Device>;
 
-  // Une intervention est réalisée par un technicien
   @ManyToOne(() => User)
   @JoinColumn({ name: 'technicianId' })
-  technician: User;
+  technician: Relation<User>;
 
-  // Une intervention peut utiliser plusieurs pièces
   @ManyToMany(() => SparePart)
-  @JoinTable({
-    name: 'intervention_spare_parts',
-  })
-  spareParts: SparePart[];
+  @JoinTable({ name: 'intervention_spare_parts' })
+  spareParts: Relation<SparePart[]>;
 }
