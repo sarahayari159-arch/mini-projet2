@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { RolesEnum } from '../../common/enums/role.enum.js';
-//import { Intervention } from '../../interventions/entities/intervention.entity';
+import { Intervention } from '../../interventions/entities/intervention.entity.js';
 //import { bcrypt } from 'bcryptjs';
 import { CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
@@ -30,6 +30,11 @@ export class User {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+
+@OneToMany(
+  () => Intervention,
+  (intervention) => intervention.technician,
+)
+interventions: Intervention[];
 }
-  /* @OneToMany(() => Intervention, (intervention) => intervention.technician)
-  interventions: Intervention[]; */
