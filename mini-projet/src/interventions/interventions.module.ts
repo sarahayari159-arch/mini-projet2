@@ -6,6 +6,7 @@ import { Intervention } from './entities/intervention.entity.js';
 import { Device } from '../devices/entities/device.entity.js';
 import { User } from '../users/entities/user.entity.js';
 import { SparePart } from '../parts/entities/spare-part.entity.js';
+import { InterventionsController } from './interventions.controller.js';
 
 @Module({
   imports: [
@@ -16,5 +17,6 @@ import { SparePart } from '../parts/entities/spare-part.entity.js';
       SparePart,
     ]),
   ],
+  controllers: [InterventionsController],
 })
 export class InterventionsModule {}
